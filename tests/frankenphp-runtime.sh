@@ -2,6 +2,7 @@
 set -euo pipefail
 
 IMAGE=${1:?Usage: tests/frankenphp-runtime.sh IMAGE}
+php_version=$(docker image inspect --format '{{ index .Config.Labels "ch.whatwedo.php.version" }}' "$IMAGE")
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 publish_address=${TEST_PUBLISH_ADDRESS:-127.0.0.1}
 test_host=${TEST_HOST:-$publish_address}
@@ -108,7 +109,7 @@ drain() {
 }
 
 start
-expect '8.6|1|10000|UTC' "$url/runtime"
+expect "$php_version|1|10000|UTC" "$url/runtime"
 expect 'off|http|80' "$url/"
 expect 'on|https|443' -H 'X-Forwarded-Proto: https' "$url/"
 expect 'on|https|443' -H 'X-Use-Https: on' "$url/"
@@ -153,12 +154,12 @@ echo 'FrankenPHP rejects scheme assertions from untrusted peers.'
 for limit in 256M 512M 1G; do
     printf 'memory_limit = %s\n' "$limit" > "$fixtures/$limit.ini"
 done
-start -v "$fixtures/256M.ini:/etc/php/8.6/frankenphp/conf.d/zz-app.ini:ro" \
-    -v "$fixtures/512M.ini:/etc/php/8.6/cli/conf.d/zz-app.ini:ro"
+start -v "$fixtures/256M.ini:/etc/php/$php_version/frankenphp/conf.d/zz-app.ini:ro" \
+    -v "$fixtures/512M.ini:/etc/php/$php_version/cli/conf.d/zz-app.ini:ro"
 expect 256M "$url/memory"
 test "$(docker exec "$cid" php -r 'echo ini_get("memory_limit");')" = 512M
 stop
-start -v "$fixtures/1G.ini:/etc/php/8.6/conf.d/zz-app.ini:ro"
+start -v "$fixtures/1G.ini:/etc/php/$php_version/conf.d/zz-app.ini:ro"
 expect 1G "$url/memory"
 test "$(docker exec "$cid" php -r 'echo ini_get("memory_limit");')" = 1G
 stop
