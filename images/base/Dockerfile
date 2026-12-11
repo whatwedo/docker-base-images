@@ -1,3 +1,5 @@
+ARG DEBIAN_VERSION=13
+
 # Build Go-based runtime tools with the current patched toolchain. goss is built
 # from source, so the checksum database has to stay on to verify every module.
 FROM golang:1.26 AS go-tools
@@ -13,13 +15,16 @@ ADD ./runit-health /src
 RUN cd /src && go build -o runit-health .
 
 # Final image
-FROM debian:trixie-slim
+FROM debian:${DEBIAN_VERSION}-slim
 
+ARG DEBIAN_VERSION
 ARG VERSION
 ARG BUILD_DATE
 ARG DEBIAN_FRONTEND=noninteractive
 ENV BASE_IMAGE_VERSION=${VERSION:-unknown} \
     BUILD_DATE=${BUILD_DATE:-unknown} \
+    NODEJS_VERSION=22 \
+    PHP_VERSION=8.4 \
     TZ=Europe/Zurich
 
 LABEL maintainer="whatwedo GmbH <welove@whatwedo.ch>" \
@@ -27,7 +32,10 @@ LABEL maintainer="whatwedo GmbH <welove@whatwedo.ch>" \
     org.opencontainers.image.url="https://github.com/whatwedo/docker-base-images" \
     org.opencontainers.image.source="https://github.com/whatwedo/docker-base-images" \
     org.opencontainers.image.vendor="whatwedo GmbH" \
-    org.opencontainers.image.version=$VERSION
+    org.opencontainers.image.version=$VERSION \
+    ch.whatwedo.debian.version=$DEBIAN_VERSION \
+    ch.whatwedo.nodejs.version=$NODEJS_VERSION \
+    ch.whatwedo.php.version=$PHP_VERSION
 
 # Install base dependencies
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
