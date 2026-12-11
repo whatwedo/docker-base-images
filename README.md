@@ -38,6 +38,22 @@ See [CHANGELOG.md](https://github.com/whatwedo/docker-base-images/blob/v3.2/CHAN
 | `whatwedo/nodejs` | Node.js 26.x LTS with npm |
 | `whatwedo/frankenphp` | FrankenPHP with PHP 8.6 ZTS, classic and worker modes |
 
+### Version labels
+
+Every image carries labels with the runtime versions its tag supports. They are set once in `whatwedo/base` and inherited by every image, so they describe the tag, not what a single image contains: `whatwedo/nginx` reports PHP 8.6 and Node.js 26 although it ships neither. A label names the version an image provides, or the one the helper scripts `/usr/local/sbin/install-php.sh` and `/usr/local/sbin/install-nodejs.sh` install when a derived build runs them. Which runtimes an image actually contains follows from the table above.
+
+| Label | Value |
+|---|---|
+| `ch.whatwedo.debian.version` | Debian major the image is built on, e.g. `13` |
+| `ch.whatwedo.nodejs.version` | Node.js major the tag supports, e.g. `26` |
+| `ch.whatwedo.php.version` | PHP minor the tag supports, e.g. `8.6` |
+
+Use them to keep a project's Node.js and PHP versions in step with the image tag:
+
+```
+docker image inspect --format '{{ index .Config.Labels "ch.whatwedo.nodejs.version" }}' whatwedo/base:v3.2
+```
+
 ## Registries
 
 Every image is built and tested in GitHub Actions, published to ghcr.io and copied to the whatwedo registry and Docker Hub, so the digests are identical everywhere. Pick whichever one your environment reaches best.

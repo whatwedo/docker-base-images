@@ -2,8 +2,7 @@ ARG VERSION=v3.2
 ARG REGISTRY=whatwedo
 FROM ${REGISTRY}/base:$VERSION
 
-ENV PHP_VERSION=8.6 \
-    PHP_INI_SCAN_DIR=:/etc/php/8.6/cli/conf.d:/etc/php/8.6/conf.d \
+ENV PHP_INI_SCAN_DIR=:/etc/php/8.6/cli/conf.d:/etc/php/8.6/conf.d \
     XDG_CONFIG_HOME=/var/lib/frankenphp/config \
     XDG_DATA_HOME=/var/lib/frankenphp/data \
     SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
