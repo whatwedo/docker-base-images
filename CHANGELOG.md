@@ -29,6 +29,7 @@ See the [migration guide](MIGRATION-v3.md) for upgrade steps and configuration e
 - FrankenPHP configuration as numbered drop-in files under `/etc/frankenphp/{frankenphp.d,site.d,route.d}/`, extendable like nginx's `http.d/` and `server.d/default.d/`.
 - Separate PHP configuration directories for HTTP requests and the CLI in the FrankenPHP image.
 - `/.well-known/` is served in nginx and FrankenPHP while other hidden paths stay blocked.
+- Image labels `ch.whatwedo.debian.version`, `ch.whatwedo.nodejs.version` and `ch.whatwedo.php.version` expose the versions each tag provides.
 
 ### Changed
 
