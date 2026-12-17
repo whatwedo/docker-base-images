@@ -8,11 +8,12 @@ printf '%s\n' "$PHP_VERSION" | grep -Eq '^[0-9]+\.[0-9]+$' || {
     exit 1
 }
 
-apt-get update && apt-get install -y --no-install-recommends \
+apt-get update
+apt-get install -y --no-install-recommends \
     systemd-standalone-tmpfiles \
-    php${PHP_VERSION}-fpm \
-    && rm -rf /var/lib/apt/lists/* \
-    && rm -f /etc/machine-id /var/lib/dbus/machine-id
+    php${PHP_VERSION}-fpm
+rm -rf /var/lib/apt/lists/*
+rm -f /etc/machine-id /var/lib/dbus/machine-id
 
 # Debian PHP-FPM paths
 FPM_CONF="/etc/php/${PHP_VERSION}/fpm/php-fpm.conf"
