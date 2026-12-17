@@ -22,6 +22,14 @@ apt-get install -y --no-install-recommends \
     /etc/apt/keyrings/sury-php.gpg
 echo "deb [signed-by=/etc/apt/keyrings/sury-php.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/sury-php.list
 
+# Debian may ship the same PHP version: without the pin, a Debian security
+# release that precedes Sury's replaces the installed PHP on the next install.
+cat > /etc/apt/preferences.d/sury-php.pref <<'PIN'
+Package: php*
+Pin: origin packages.sury.org
+Pin-Priority: 900
+PIN
+
 # Install PHP and extensions
 # Note: opcache, pcntl, pdo, phar, posix, simplexml, tokenizer, xmlreader, xmlwriter
 # are typically included in php-common and don't have separate packages
