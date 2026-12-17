@@ -12,7 +12,8 @@ printf '%s\n' "$PHP_VERSION" | grep -Eq '^[0-9]+\.[0-9]+$' || {
 SURY_KEY_FPR="15058500A0235D97F5D10063B188E2B695BD4743"
 
 # Add Sury PHP repository
-apt-get update && apt-get install -y --no-install-recommends \
+apt-get update
+apt-get install -y --no-install-recommends \
     apt-transport-https \
     lsb-release
 /usr/local/sbin/import-apt-key.sh \
@@ -25,7 +26,8 @@ echo "deb [signed-by=/etc/apt/keyrings/sury-php.gpg] https://packages.sury.org/p
 # Note: opcache, pcntl, pdo, phar, posix, simplexml, tokenizer, xmlreader, xmlwriter
 # are typically included in php-common and don't have separate packages
 # Imagick delegates PDF rendering to Ghostscript, even without the ImageMagick CLI.
-apt-get update && apt-get install -y --no-install-recommends \
+apt-get update
+apt-get install -y --no-install-recommends \
     php${PHP_VERSION}-apcu \
     php${PHP_VERSION}-bcmath \
     php${PHP_VERSION}-common \
@@ -42,8 +44,8 @@ apt-get update && apt-get install -y --no-install-recommends \
     php${PHP_VERSION}-xml \
     php${PHP_VERSION}-zip \
     ghostscript \
-    unzip \
-    && rm -rf /var/lib/apt/lists/*
+    unzip
+rm -rf /var/lib/apt/lists/*
 
 # Configure PHP for both SAPIs via the shared conf.d (see PHP_INI_SCAN_DIR).
 # A dedicated file instead of patching php.ini: overriding a directive only ever
